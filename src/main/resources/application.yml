@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: availability-monitor
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/monitor}
+    username: ${DB_USER:monitor}
+    password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+monitor:
+  cron: "${MONITOR_CRON:0 * * * * *}"
+  max-sample-age: "${MONITOR_MAX_SAMPLE_AGE:PT3M}"
+  allowed-urls: "${MONITOR_ALLOWED_URLS:http://localhost:8080/actuator/health}"
+  admin-user: "${MONITOR_ADMIN_USER:admin}"
+  admin-password: "${MONITOR_ADMIN_PASSWORD:}"
+  reader-user: "${MONITOR_READER_USER:reader}"
+  reader-password: "${MONITOR_READER_PASSWORD:}"
